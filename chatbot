@@ -1,0 +1,34 @@
+# Project by Mayank Tomar
+# Task 1: Rule-Based Chatbot
+
+import random
+
+def start_chatbot():
+    print("🤖 ChatBot: Hello! I am your assistant. Type 'exit' to quit.\n")
+
+    reply_bank = {
+        "hello": ["Hi Mayank!", "Hello there 👋", "Hey!"],
+        "how are you": ["I'm functioning perfectly 😄", "All systems go!"],
+        "your name": ["I am your custom chatbot 🤖"],
+        "bye": ["Goodbye!", "See you soon!", "Take care Mayank!"]
+    }
+
+    while True:
+        user_input = input("You: ").lower()
+
+        if user_input == "exit":
+            print("🤖 ChatBot: Ending chat. Bye 👋")
+            break
+
+        matched = False
+
+        for key in reply_bank:
+            if key in user_input:
+                print("🤖 ChatBot:", random.choice(reply_bank[key]))
+                matched = True
+                break
+
+        if not matched:
+            print("🤖 ChatBot: Sorry, I didn't understand that.")
+
+start_chatbot()
