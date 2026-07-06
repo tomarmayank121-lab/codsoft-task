@@ -1,0 +1,39 @@
+# Project by Mayank Tomar
+# Task 4: Recommendation System (Without sklearn)
+
+movies = [
+    "action adventure hero",
+    "romantic love drama",
+    "comedy fun laughter",
+    "horror scary ghost",
+    "action thriller fight",
+    "romantic emotional story"
+]
+
+# Simple similarity function
+def similarity(a, b):
+    set1 = set(a.split())
+    set2 = set(b.split())
+    return len(set1 & set2) / len(set1 | set2)
+
+def recommend():
+    print("\nAvailable Movies:")
+    for i, m in enumerate(movies):
+        print(f"{i} -> {m}")
+
+    choice = int(input("\nEnter movie index: "))
+    
+    scores = []
+
+    for i in range(len(movies)):
+        if i != choice:
+            score = similarity(movies[choice], movies[i])
+            scores.append((i, score))
+
+    scores.sort(key=lambda x: x[1], reverse=True)
+
+    print("\n🎬 Recommended Movies:")
+    for i, score in scores[:3]:
+        print(f"- {movies[i]} (score: {round(score,2)})")
+
+recommend()
